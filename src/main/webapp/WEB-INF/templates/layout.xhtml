@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title><ui:insert name="title">JSF Example Title</ui:insert></title>
+</h:head>
+<h:body>
+    <h:outputStylesheet library="css" name="layout.css" />
+
+    <!--
+     See how to create/change the layout in http://www.primefaces.org/showcase/ui/panel/layout/element.xhtml
+     We're using "Full": http://www.primefaces.org/showcase/ui/panel/layout/full.xhtml
+    -->
+    <div class="apex-pf-layout" style="display:grid;grid-template-areas:'north north north' 'west center east' 'south south south';grid-template-columns:auto 1fr auto;gap:8px;min-height:100vh;padding:8px;box-sizing:border-box;">
+
+        <div class="apex-pf-layout-unit apex-pf-layout-north" style="grid-area:north;border:1px solid #d1d5db;border-radius:4px;background:#ffffff;box-sizing:border-box;min-height:150px;"><div class="apex-pf-layout-header" style="padding:6px 10px;font-weight:600;border-bottom:1px solid #e5e7eb;background:#f8fafc;">Top</div><div class="apex-pf-layout-content" style="padding:8px;">
+            <h:outputText value="North unit content." />
+            <ui:include src="header.xhtml" />
+        </div></div>
+
+        <div class="apex-pf-layout-unit apex-pf-layout-south" style="grid-area:south;border:1px solid #d1d5db;border-radius:4px;background:#ffffff;box-sizing:border-box;min-height:100px;"><div class="apex-pf-layout-header" style="padding:6px 10px;font-weight:600;border-bottom:1px solid #e5e7eb;background:#f8fafc;">Bottom</div><div class="apex-pf-layout-content" style="padding:8px;">
+            <h:outputText value="South unit content." />
+        </div></div>
+
+        <div class="apex-pf-layout-unit apex-pf-layout-west" style="grid-area:west;border:1px solid #d1d5db;border-radius:4px;background:#ffffff;box-sizing:border-box;width:200px;"><div class="apex-pf-layout-header" style="padding:6px 10px;font-weight:600;border-bottom:1px solid #e5e7eb;background:#f8fafc;">Left</div><div class="apex-pf-layout-content" style="padding:8px;">
+            <h:outputText value="West unit content." />
+        </div></div>
+
+        <div class="apex-pf-layout-unit apex-pf-layout-east" style="grid-area:east;border:1px solid #d1d5db;border-radius:4px;background:#ffffff;box-sizing:border-box;width:200px;"><div class="apex-pf-layout-header" style="padding:6px 10px;font-weight:600;border-bottom:1px solid #e5e7eb;background:#f8fafc;">Right</div><div class="apex-pf-layout-content" style="padding:8px;">
+            <h:outputText value="Right unit content." />
+        </div></div>
+
+        <div class="apex-pf-layout-unit apex-pf-layout-center" style="grid-area:center;border:1px solid #d1d5db;border-radius:4px;background:#ffffff;box-sizing:border-box;min-width:0;"><div class="apex-pf-layout-content" style="padding:8px;">
+            <ui:insert name="content">Put default content here, if any.</ui:insert>
+        </div></div>
+
+    </div>
+</h:body>
+</html>
